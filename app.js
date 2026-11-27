@@ -1,4 +1,4 @@
-/* สมุดสูตรอาหาร — PWA (ข้อมูลเก็บในเครื่องด้วย IndexedDB) */
+/* แม่ละเมียด — PWA (ข้อมูลเก็บในเครื่องด้วย IndexedDB) */
 'use strict';
 
 const CATS = [
@@ -210,7 +210,7 @@ function viewHome() {
   app().innerHTML = `
     <div class="bar">
       <img src="icon-192.png" alt="" style="width:34px;height:34px;border-radius:9px">
-      <h1>สมุดสูตรอาหาร</h1>
+      <h1>แม่ละเมียด</h1>
       <button class="ib" data-go="#/settings" aria-label="ตั้งค่า">⚙️</button>
     </div>
     <div class="wrap">
@@ -694,7 +694,7 @@ function viewSettings() {
           <button class="mini" data-ren="${esc(x)}" aria-label="แก้ชื่อ">✏️</button>
           <button class="mini del" data-rm="${esc(x)}" aria-label="ลบ">✕</button></div>`).join('') : '<p class="empty" style="padding:10px">ยังไม่มี</p>'}
       </div>
-      <p style="text-align:center;color:var(--muted);font-size:13px">สมุดสูตรอาหาร · ${S.recipes.length} สูตร</p>
+      <p style="text-align:center;color:var(--muted);font-size:13px">แม่ละเมียด · ${S.recipes.length} สูตร</p>
     </div>`;
   $('#bk').onclick = backup;
   $('#rs').onclick = restore;
@@ -730,7 +730,7 @@ function backup() {
   const a = document.createElement('a');
   const d = new Date();
   a.href = URL.createObjectURL(blob);
-  a.download = `สูตรอาหาร-สำรอง-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
+  a.download = `แม่ละเมียด-สำรอง-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast('ดาวน์โหลดไฟล์สำรองแล้ว');

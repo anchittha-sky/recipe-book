@@ -1,4 +1,4 @@
-const CACHE = 'recipe-v2';
+const CACHE = 'recipe-v3';
 const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './vendor/html2pdf.bundle.min.js'];
 
 self.addEventListener('install', e => {
