@@ -5,6 +5,7 @@ const CATS = [
   { id: 'savory', name: 'ของคาว', icon: '🍲' },
   { id: 'bakery', name: 'เบเกอรี่', icon: '🥐' },
   { id: 'drink',  name: 'เครื่องดื่ม', icon: '🥤' },
+  { id: 'salad',  name: 'My Salad', icon: '🥗' },
 ];
 const catOf = id => CATS.find(c => c.id === id) || CATS[0];
 const DEFAULT_UNITS = ['กรัม', 'กิโลกรัม', 'มล.', 'ลิตร', 'ช้อนชา', 'ช้อนโต๊ะ', 'ถ้วย', 'ชิ้น', 'ตัว', 'ฟอง', 'แพ็ค', 'กลีบ', 'เม็ด', 'ใบ', 'ต้น', 'ลูก', 'หยิบมือ', 'ขวด', 'กระป๋อง'];
@@ -611,7 +612,7 @@ function tb(s) {
 }
 function buildPdfHTML(r, mode, cols) {
   const c = catOf(r.category);
-  const colors = { savory: '#D9622B', bakery: '#B7791F', drink: '#2B7A9E' };
+  const colors = { savory: '#D9622B', bakery: '#B7791F', drink: '#2B7A9E', salad: '#4E8F5A' };
   const head = sub => `<div class="phead"><img src="icon-192.png" alt=""><div class="t">${esc(sub)}</div><span class="c" style="background:${colors[c.id]}">${c.name}</span></div>`;
   let html = '';
   if (mode === 'all') {
